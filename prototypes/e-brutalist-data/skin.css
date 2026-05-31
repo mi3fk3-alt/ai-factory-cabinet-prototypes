@@ -1,0 +1,42 @@
+/* ============================================================================
+ * SKIN · E — BRUTALIST DATA
+ * Сырая утилитарная структура поверх каркаса: жёсткие офсет-тени, толстые
+ * чёрные границы, нулевые радиусы, гигантские Anton-числа, UPPERCASE-лейблы,
+ * видимая сетка-лист. Scoped под .ds-e.
+ * ========================================================================== */
+.ds-e body::before { background-size: 32px 32px; opacity: 1; }
+
+/* Жёсткие офсет-тени на всех поверхностях — главный приём */
+.ds-e .card { box-shadow: var(--ds-shadow-1); transition: transform var(--ds-dur-fast), box-shadow var(--ds-dur-fast); }
+.ds-e .card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ds-border-strong); }
+.ds-e .proj-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ds-accent); }
+.ds-e .btn { box-shadow: 3px 3px 0 var(--ds-border-strong); }
+.ds-e .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ds-border-strong); }
+.ds-e .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ds-border-strong); }
+
+/* Гигантские заголовки и числа — Anton, плотный leading, UPPERCASE */
+.ds-e .page-title { text-transform: uppercase; line-height: .92; }
+.ds-e .card-title { text-transform: uppercase; letter-spacing: .02em; }
+.ds-e .stat-tile .st-lbl, .ds-e .crumbs, .ds-e .nav-group, .ds-e .kpi .k-lbl { text-transform: uppercase; letter-spacing: .08em; }
+.ds-e .stat-tile .st-val { font-size: clamp(40px, 6vw, 62px); line-height: .85; }
+
+/* Метрик-бар и сайдбар — жирная нижняя/правая граница */
+.ds-e .metricbar { border-bottom-width: 2px; background: var(--ds-surface-2); }
+.ds-e .sidebar { border-right-width: 2px; }
+
+/* Навигация — заливка-блок при активе */
+.ds-e .navitem { border-width: 0; }
+.ds-e .navitem.active { background: var(--ds-text); color: var(--ds-bg); }
+.ds-e .navitem.active .ic, .ds-e .navitem.active .count { color: var(--ds-bg); }
+.ds-e .navitem.active .count { background: var(--ds-accent); color: var(--ds-on-accent); }
+
+/* Бейджи и теги — прямоугольные с жёсткой границей */
+.ds-e .badge, .ds-e .tag, .ds-e .token-ind, .ds-e .chip-f { border: 2px solid var(--ds-border); border-radius: 0; }
+.ds-e .badge .d { border-radius: 0; }
+
+/* Таблицы — толстые разделители */
+.ds-e .table th { border-bottom-width: 2px; border-bottom-color: var(--ds-border); }
+.ds-e .detail-stats { gap: 2px; background: var(--ds-border); }
+
+/* Бренд-логотип — чёрный блок */
+.ds-e .brand .logo { background: var(--ds-text); color: var(--ds-bg); box-shadow: 3px 3px 0 var(--ds-accent); }

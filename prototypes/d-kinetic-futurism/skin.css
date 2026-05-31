@@ -1,0 +1,40 @@
+/* ============================================================================
+ * SKIN · D — KINETIC FUTURISM
+ * Движение и энергия поверх каркаса: глоу-акценты, кинетический ховер (scale +
+ * подсветка), анимированная градиентная кромка карточек, бегущий блик в шапке,
+ * гигантские «живые» числа. Scoped под .ds-d.
+ * ========================================================================== */
+.ds-d body::before { background-size: 48px 48px; }
+
+/* Анимированная градиентная кромка карточек при наведении */
+.ds-d .card { transition: transform var(--ds-dur) var(--ds-ease-spring), box-shadow var(--ds-dur), border-color var(--ds-dur); }
+.ds-d .card:hover { transform: translateY(-4px) scale(1.012); box-shadow: var(--ds-shadow-2), var(--ds-glow); border-color: var(--ds-accent); }
+.ds-d .proj-card:hover { transform: translateY(-5px) scale(1.015); }
+
+/* Бегущий энергетический блик в метрик-баре */
+.ds-d .metricbar { overflow: hidden; }
+.ds-d .metricbar::after { content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-accent) 22%, transparent), transparent); animation: sweep 5s linear infinite; }
+@keyframes sweep { to { left: 120%; } }
+
+/* Гигантские кинетические числа с глоу и лёгким «дыханием» */
+.ds-d .stat-tile .st-val { text-shadow: 0 0 22px color-mix(in srgb, var(--ds-accent) 45%, transparent); letter-spacing: -.04em; }
+.ds-d .detail-stats .dsv, .ds-d .kpi .k-val { letter-spacing: -.03em; }
+
+/* Кнопка-акцент — пульсирующее свечение */
+.ds-d .btn.primary { position: relative; }
+.ds-d .btn.primary::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 var(--ds-accent); animation: ping 2.6s var(--ds-ease-out) infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px transparent; } }
+
+/* Навигация — скоростной сдвиг и неоновая метка */
+.ds-d .navitem:hover { transform: translateX(4px); }
+.ds-d .navitem.active { box-shadow: inset 3px 0 0 var(--ds-accent), 0 0 24px color-mix(in srgb, var(--ds-accent) 18%, transparent); }
+
+/* Прогресс-бары — глоу-заливка */
+.ds-d .progress > span { box-shadow: 0 0 12px color-mix(in srgb, var(--ds-accent) 60%, transparent); }
+
+/* Бренд-логотип — двойной градиент-глоу */
+.ds-d .brand .logo { background: linear-gradient(135deg, var(--ds-accent), var(--ds-accent-2)); }
+.ds-d .live .dot { background: var(--ds-accent); }
+
+/* Линии графиков — неон */
+.ds-d .aif-line { filter: drop-shadow(0 0 5px var(--ds-accent)); }

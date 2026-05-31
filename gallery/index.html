@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Выберите концепцию · Прототипы кабинета — AI Factory</title>
+  <meta name="description" content="Пять радикально разных, полностью кликабельных прототипов редизайна кабинета «Командный центр». Выберите концепцию и пройдите по всем экранам.">
+  <link rel="stylesheet" href="../shared/tokens/design-systems.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+  <header class="intro">
+    <div class="eyebrow">AI Factory · Командный центр · фаза прототипов</div>
+    <h1>Выберите концепцию</h1>
+    <p>Пять радикально разных, максимально проработанных и <b>полностью кликабельных</b> прототипов
+      редизайна кабинета. Все построены на едином удобном каркасе <b>«Триаж-хаб PRO»</b> и покрывают
+      весь продукт — от командного центра и аналитики до карты мозга, деплоев и детальной страницы проекта.
+      Один скелет, пять визуальных языков — сравните их «на равных».</p>
+    <div class="intro-meta">
+      <span>11 страниц + деталь проекта</span><span>9 типов дашбордов</span>
+      <span>демо-данные · без бэкенда</span><span>desktop + mobile</span>
+    </div>
+  </header>
+
+  <main class="cards" id="cards"></main>
+
+  <footer class="foot">
+    <div>Фундамент и спеки: <a href="foundations.html">живой showcase систем</a> ·
+      <a href="../docs/phase0-inventory.md">инвентарь</a> ·
+      <a href="../docs/phase2-evaluation.md">выбор ИА</a> ·
+      <a href="../docs/phase3-dataviz.md">дашборды</a> ·
+      <a href="../docs/phase4-design-systems.md">дизайн-системы</a></div>
+    <div class="foot-note">Прототипы переносимы: данные читаются из <code>shared/mock-data/data.js</code>,
+      смена визуальной системы = смена класса <code>.ds-*</code>. Чтобы подключить живые данные — заменить объект <code>DATA</code>.</div>
+  </footer>
+
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>

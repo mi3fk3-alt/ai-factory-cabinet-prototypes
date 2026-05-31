@@ -1,0 +1,38 @@
+/* ============================================================================
+ * SKIN · C — EDITORIAL CALM
+ * Журнальная вёрстка поверх каркаса: serif-дисплей с оптическим размером,
+ * хайрлайн-границы вместо теней, воздух и ритм, тонкая верхняя линейка-рубрика,
+ * «редакционные» заголовки. Scoped под .ds-c.
+ * ========================================================================== */
+.ds-c body::before { display: none; }                 /* без техно-сетки — чистая бумага */
+
+/* Крупный журнальный заголовок с оптическим размером Fraunces */
+.ds-c .page-title { font-optical-sizing: auto; font-variation-settings: "opsz" 110; font-weight: 600; line-height: 1; }
+.ds-c .page-sub { font-size: 15px; line-height: 1.6; max-width: 56ch; }
+.ds-c .crumbs { letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; }
+
+/* Рубрикационная линейка под шапкой страницы */
+.ds-c .page-head { border-bottom: 1px solid var(--ds-border-strong); padding-bottom: 18px; }
+
+/* Карточки — тонкая рамка, минимум тени, больше воздуха */
+.ds-c .card { box-shadow: none; padding: 22px; }
+.ds-c .card:hover { box-shadow: var(--ds-shadow-1); }
+.ds-c .proj-card:hover { transform: translateY(-2px); }
+.ds-c .card-title { font-family: var(--ds-font-display); font-weight: 600; font-size: 16px; }
+
+/* Серифные числа на стат-плитках — характер печатного издания */
+.ds-c .stat-tile .st-val { font-variation-settings: "opsz" 144; font-weight: 600; }
+.ds-c .pc-top h4 { font-weight: 600; }
+
+/* Метрик-бар — газетная линейка сверху и снизу */
+.ds-c .metricbar { background: var(--ds-surface); border-top: 3px double var(--ds-border-strong); }
+
+/* Навигация — засечный акцент */
+.ds-c .nav-group { font-family: var(--ds-font-display); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ds-text-secondary); }
+.ds-c .navitem.active { background: transparent; box-shadow: inset 2px 0 0 var(--ds-accent); border-color: transparent; }
+
+/* Буквица-инициал у первой карточки очереди — журнальный приём */
+.ds-c .queue-item .qi-icon { background: transparent; color: var(--ds-accent); font-family: var(--ds-font-display); font-size: 22px; }
+
+/* Ссылки — подчёркивание как в печати */
+.ds-c .crumbs a, .ds-c .table a.link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ds-border-strong); }
