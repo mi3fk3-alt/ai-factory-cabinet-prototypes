@@ -21,6 +21,22 @@ const PROTOS = [
     tag:'Высокий контраст, сырая структурная сетка, гигантские числа. Видимые границы, моно, нулевые радиусы.',
     fonts:'Anton · Space Mono',
     pal:['--ds-accent','--ds-accent-2','--ds-success','--ds-text'] },
+  { cls:'ds-f', id:'F', dir:'f-aurora-clear', name:'Aurora Glass · Clear',
+    tag:'Светлая, воздушная эволюция Aurora Glass: максимальная прозрачность, невесомые фрост-панели, тонкие хайрлайны, прохладные голубые акценты — «свежий воздух».',
+    fonts:'Clash Display · General Sans · Spline Mono',
+    pal:['--ds-accent','--ds-accent-2','--ds-chart-3','--ds-success'] },
+  { cls:'ds-g', id:'G', dir:'g-aurora-greige', name:'Aurora Glass · Warm Greige',
+    tag:'Тёплая «cozy premium» эволюция Aurora Glass: серо-бежевая среда, песочные/таупе акценты, та же стеклянная материальность — спокойно и уютно, без неона.',
+    fonts:'Clash Display · General Sans · Spline Mono',
+    pal:['--ds-accent','--ds-accent-2','--ds-chart-3','--ds-warn'] },
+  { cls:'ds-h', id:'H', dir:'h-aurora-ember', name:'Aurora Glass · Ember HUD',
+    tag:'Кинематографичная mission-control эволюция Aurora Glass: тёмное дымчатое стекло над сценой с янтарным заревом, HUD-радары и гейджи, светящиеся линии данных.',
+    fonts:'Space Grotesk · Spline Sans · JetBrains Mono',
+    pal:['--ds-accent','--ds-accent-2','--ds-warn','--ds-success'] },
+  { cls:'ds-i', id:'I', dir:'i-aurora-ember-live', name:'Aurora Glass · Ember HUD · Live',
+    tag:'Близнец Ember HUD, но живой: серое дымчатое стекло вместо near-black, пастельные тёплые тона (мягкий красный/жёлтый/оранжевый) и максимум движения — непрерывные пульсации, свипы радаров, дрейф бликов и узлов.',
+    fonts:'Space Grotesk · Spline Sans · JetBrains Mono',
+    pal:['--ds-accent','--ds-accent-2','--ds-warn','--ds-success'] },
 ];
 
 const cards = document.getElementById('cards');

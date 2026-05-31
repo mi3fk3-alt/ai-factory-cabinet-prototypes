@@ -1,0 +1,112 @@
+/* ============================================================================
+ * SKIN · H — AURORA GLASS · EMBER HUD
+ * Кинематографичная «mission-control» эволюция Aurora Glass: тёмное дымчатое
+ * стекло над атмосферной тёмной сценой (горный гребень + тёплое свечение на
+ * горизонте), янтарно-оранжево-эмбер акценты, HUD-радары/гейджи, светящиеся
+ * линии графиков, плотная bento-сетка, сканлайны. Scoped под .ds-h.
+ * Доступность: scrim/затемнение под текстом, высокий контраст глифов.
+ * ========================================================================== */
+
+/* Сканлайны + тёплая техническая сетка (поверх app-bg) */
+.ds-h body::before {
+  opacity: .9;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,150,70,.035) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--ds-bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ds-bg-grid) 1px, transparent 1px);
+  background-size: 100% 3px, 56px 56px, 56px 56px;
+}
+
+/* Тёмная сцена: тёплое зарево над горизонтом + силуэт горного гребня.
+   Оба слоя — в одном фоновом псевдоэлементе позади всего (z-index:0, fixed),
+   мягко «дышат» через анимацию opacity, не перекрывая контент. */
+.ds-h body::after {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 360' preserveAspectRatio='none'%3E%3Cpolygon points='0,360 0,250 200,300 360,210 520,270 700,170 880,250 1060,180 1240,260 1440,200 1440,360' fill='%23120b06'/%3E%3Cpolygon points='0,360 0,300 240,270 460,310 660,255 880,305 1100,250 1320,300 1440,265 1440,360' fill='%230a0604'/%3E%3C/svg%3E")
+      bottom / 100% auto no-repeat,
+    radial-gradient(120% 90% at 50% 118%, rgba(255,120,40,.24) 0%, rgba(255,70,40,.07) 38%, transparent 68%);
+  animation: ember-breath 7s ease-in-out infinite alternate;
+}
+@keyframes ember-breath { from { opacity: .82; } to { opacity: 1; } }
+
+/* Дымчатое тёмное стекло: blur + насыщенность */
+.ds-h .card, .ds-h .sidebar, .ds-h .metricbar, .ds-h .token-ind,
+.ds-h .btn, .ds-h .field, .ds-h .chip-f, .ds-h .search, .ds-h .icon-btn {
+  -webkit-backdrop-filter: blur(18px) saturate(135%); backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Светящаяся кромка + верхний тёплый блик стекла */
+.ds-h .card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,180,120,.14) 0%, transparent 34%);
+  mix-blend-mode: screen;
+}
+.ds-h .card { transition: transform var(--ds-dur) var(--ds-ease-out), box-shadow var(--ds-dur), border-color var(--ds-dur); }
+.ds-h .card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ds-shadow-2), var(--ds-glow);
+  border-color: var(--ds-border-strong);
+}
+
+/* --- HUD-радары: концентрические кольца + тиковая дуга за карточками с графиком --- */
+.ds-h .card:has(.aif-chart) {
+  background-image:
+    repeating-radial-gradient(circle at 50% 48%, transparent 0 16px, rgba(255,138,54,.05) 16px 17px),
+    conic-gradient(from -90deg at 50% 48%, rgba(255,138,54,.14), transparent 16%, transparent 84%, rgba(255,138,54,.14));
+  background-color: var(--ds-surface);
+}
+/* медленный радар-свип поверх (очень мягко, не мешает чтению) */
+.ds-h .card:has(.aif-chart)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: conic-gradient(from 0deg at 50% 48%, rgba(255,138,54,.16) 0deg, transparent 42deg);
+  opacity: .5; mix-blend-mode: screen;
+  animation: radar-sweep 6s linear infinite;
+}
+@keyframes radar-sweep { to { transform: rotate(360deg); } }
+.ds-h .card > * { position: relative; z-index: 1; }
+
+/* Линии/заливки/кольца графиков — тёплое свечение (как у HUD) */
+.ds-h .aif-line, .ds-h .aif-draw { filter: drop-shadow(0 0 5px var(--ds-accent)) drop-shadow(0 0 12px color-mix(in srgb, var(--ds-accent-2) 50%, transparent)); }
+.ds-h .aif-chart circle, .ds-h .aif-chart path[stroke] { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ds-accent) 60%, transparent)); }
+
+/* Крупные светящиеся ключевые числа */
+.ds-h .stat-tile .st-val, .ds-h .kpi .k-val, .ds-h .detail-stats .dsv {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--ds-accent) 45%, transparent);
+}
+
+/* Метрик-бар: нижняя светящаяся линия + бегущий тёплый блик */
+.ds-h .metricbar { overflow: hidden; box-shadow: var(--ds-shadow-1), inset 0 -1px 0 rgba(255,138,54,.35); }
+.ds-h .metricbar::after {
+  content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-accent) 18%, transparent), transparent);
+  animation: ember-sweep 6s linear infinite;
+}
+@keyframes ember-sweep { to { left: 120%; } }
+
+/* Сайдбар, навигация — эмбер-метка активного пункта */
+.ds-h .sidebar { background: rgba(20,13,7,.5); }
+.ds-h .navitem:hover { transform: translateX(3px); }
+.ds-h .navitem.active { box-shadow: inset 3px 0 0 var(--ds-accent), 0 0 24px color-mix(in srgb, var(--ds-accent) 22%, transparent); }
+
+/* Кнопка-акцент — пульсирующее эмбер-свечение */
+.ds-h .btn.primary { position: relative; }
+.ds-h .btn.primary::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  animation: ember-ping 3s var(--ds-ease-out) infinite;
+}
+@keyframes ember-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+/* Прогресс-бары — глоу-заливка */
+.ds-h .progress > span { box-shadow: 0 0 12px color-mix(in srgb, var(--ds-accent) 60%, transparent); }
+
+/* Бренд-логотип / заголовки / live-индикатор — эмбер */
+.ds-h .brand .logo { background: linear-gradient(135deg, var(--ds-accent), var(--ds-accent-2)); color: var(--ds-on-accent); box-shadow: var(--ds-glow); }
+.ds-h .page-title {
+  background: linear-gradient(120deg, var(--ds-text), var(--ds-accent));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.ds-h .live .dot { background: var(--ds-accent); }

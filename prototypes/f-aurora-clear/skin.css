@@ -1,0 +1,63 @@
+/* ============================================================================
+ * SKIN · F — AURORA GLASS · CLEAR
+ * Светлая, воздушная, максимально прозрачная эволюция Aurora Glass: невесомые
+ * фрост-панели, сильный backdrop-blur, тонкие 1px-хайрлайны, верхний световой
+ * блик/«sheen» по кромке стекла, мягкие тени для разделения, прохладные акценты.
+ * Scoped под .ds-f. (Не затрагивает .ds-b и остальные системы.)
+ * ========================================================================== */
+
+/* Техническая сетка почти не видна — больше «воздуха» */
+.ds-f body::before { opacity: .35; }
+
+/* Светящиеся пастельные пятна под стеклом — «свежий воздух», очень светлые */
+.ds-f body::after {
+  content: ''; position: fixed; inset: -12%; z-index: 0; pointer-events: none;
+  filter: blur(50px); opacity: .55; mix-blend-mode: screen;
+  background:
+    radial-gradient(30% 30% at 18% 26%, var(--ds-accent) 0%, transparent 62%),
+    radial-gradient(28% 28% at 84% 20%, var(--ds-accent-2) 0%, transparent 62%),
+    radial-gradient(34% 34% at 60% 92%, var(--ds-chart-3) 0%, transparent 62%);
+  animation: f-aurora 22s ease-in-out infinite alternate;
+}
+@keyframes f-aurora { to { transform: translate3d(-2%, 2%, 0) scale(1.08); } }
+
+/* Стекло: насыщенный blur + лёгкая полупрозрачная заливка (вещи будто парят) */
+.ds-f .card, .ds-f .sidebar, .ds-f .metricbar, .ds-f .token-ind,
+.ds-f .btn, .ds-f .field, .ds-f .chip-f, .ds-f .search, .ds-f .icon-btn {
+  -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
+}
+
+/* Верхний световой блик по кромке стекла */
+.ds-f .card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.12) 26%, transparent 46%);
+  mix-blend-mode: screen;
+}
+/* Тонкий внутренний хайрлайн поверх — «грань» чистого стекла */
+.ds-f .card { box-shadow: var(--ds-shadow-1), inset 0 0 0 1px rgba(255,255,255,.45); }
+.ds-f .card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ds-shadow-2), var(--ds-glow), inset 0 0 0 1px rgba(255,255,255,.6);
+  border-color: var(--ds-border-strong);
+}
+.ds-f .card { transition: transform var(--ds-dur) var(--ds-ease-out), box-shadow var(--ds-dur), border-color var(--ds-dur); }
+
+/* Сайдбар — плавающая светлая стеклянная панель */
+.ds-f .sidebar { background: rgba(255,255,255,.42); }
+.ds-f .navitem.active { box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), var(--ds-glow); }
+.ds-f .navitem:hover { transform: translateX(3px); }
+
+/* Кольца/линии графиков — тонкие, с мягким холодным свечением */
+.ds-f .aif-chart circle, .ds-f .aif-line {
+  filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--ds-accent) 28%, transparent));
+}
+
+/* Бренд-логотип и заголовки — прохладный иридесцентный градиент */
+.ds-f .brand .logo { background: linear-gradient(135deg, var(--ds-accent), var(--ds-accent-2)); color: #fff; }
+.ds-f .page-title {
+  background: linear-gradient(120deg, var(--ds-text), var(--ds-accent));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* Прогресс-бары — лёгкое холодное свечение заливки */
+.ds-f .progress > span { box-shadow: 0 0 10px color-mix(in srgb, var(--ds-accent) 40%, transparent); }

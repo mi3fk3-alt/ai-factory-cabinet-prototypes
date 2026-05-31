@@ -7,6 +7,14 @@
  *   .ds-c  Editorial Calm        — крем/бумага + чернила + вермильон (serif)
  *   .ds-d  Kinetic Futurism      — чёрный + электрический лайм/циан (движение)
  *   .ds-e  Brutalist Data        — бумага + чёрный + safety-orange (моно, грани)
+ *   .ds-f  Aurora Glass · Clear  — светлое воздушное стекло, прохладный голубой
+ *   .ds-g  Aurora Glass · Greige — тёплый серо-бежевый, песочные акценты, стекло
+ *   .ds-h  Aurora Glass · Ember  — тёмное дымчатое стекло + янтарное HUD-свечение
+ *   .ds-i  Aurora Glass · Ember Live — серое стекло + пастельный тёплый glow, max-движение
+ *
+ *   (f/g/h/i — новые вариации семейства Aurora Glass; добавлены поверх, не
+ *    меняя ни одной из пяти исходных систем a–e. i — близнец h с серым стеклом,
+ *    пастельными тёплыми тонами и усиленной анимацией.)
  *
  * Портативность (Фаза 5/8): прототип может либо подключить этот файл и повесить
  * класс .ds-x на <html>, либо скопировать свой блок, переименовав селектор в :root.
@@ -18,7 +26,7 @@
 @import url('https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600,700&display=swap');
 
 /* — Общие примитивы (наследуются всеми системами) -------------------------- */
-:where(.ds-a, .ds-b, .ds-c, .ds-d, .ds-e) {
+:where(.ds-a, .ds-b, .ds-c, .ds-d, .ds-e, .ds-f, .ds-g, .ds-h, .ds-i) {
   --ds-ease-out: cubic-bezier(.22, 1, .36, 1);
   --ds-ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --ds-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
@@ -278,4 +286,218 @@
   --ds-glow: none;
   --ds-blur: 0px;
   --ds-app-bg: var(--ds-bg);
+}
+
+/* ==========================================================================
+ * F · AURORA GLASS · CLEAR — светлое, воздушное, максимально прозрачное стекло
+ * Настроение: «свежий воздух», невесомые фрост-панели на светлом фоне,
+ * тонкие 1px-хайрлайны, прохладные голубые акценты, много воздуха.
+ * Эволюция .ds-b в светлую сторону. Структура/компоненты — те же.
+ * ======================================================================== */
+.ds-f {
+  color-scheme: light;
+  --ds-bg:            #eaf1fb;   /* светлый прохладный neutral */
+  --ds-bg-grid:       rgba(40,80,150,.045);
+  /* очень прозрачное светлое стекло — опирается на сильный backdrop-blur */
+  --ds-surface:       rgba(255,255,255,.55);
+  --ds-surface-2:     rgba(255,255,255,.70);
+  --ds-surface-3:     rgba(255,255,255,.85);
+  --ds-border:        rgba(255,255,255,.85);
+  --ds-border-strong: rgba(120,155,210,.45);
+  --ds-text:          #1b2538;
+  --ds-text-secondary:#45546d;
+  --ds-text-muted:    #7c8aa2;
+  --ds-accent:        #2f86ff;   /* прохладный голубой */
+  --ds-accent-2:      #45c4e6;   /* мягкий циан */
+  --ds-accent-soft:   rgba(47,134,255,.12);
+  --ds-on-accent:     #ffffff;
+  --ds-success:       #18a86a;
+  --ds-warn:          #cf9320;
+  --ds-danger:        #e5556b;
+  --ds-info:          #2f86ff;
+  --ds-chart-1: #2f86ff; --ds-chart-2: #45c4e6; --ds-chart-3: #74acff;
+  --ds-chart-4: #18a86a; --ds-chart-5: #8a7dff; --ds-chart-6: #ef9bb6;
+  --ds-chart-grid: rgba(40,80,150,.10);
+  --ds-chart-track: rgba(40,80,150,.10);
+  --ds-font-display: 'Clash Display', system-ui, sans-serif;
+  --ds-font-body:    'General Sans', system-ui, sans-serif;
+  --ds-font-mono:    'Spline Sans Mono', ui-monospace, monospace;
+  --ds-num-font:     var(--ds-font-display);
+  --ds-num-feat:     'tnum' 1;
+  --ds-display-tracking: -0.015em;
+  --ds-display-weight: 600;
+  --ds-radius: 22px;
+  --ds-radius-sm: 14px;
+  --ds-radius-pill: 999px;
+  --ds-border-w: 1px;
+  --ds-shadow-1: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 30px rgba(70,105,165,.12);
+  --ds-shadow-2: 0 26px 64px rgba(70,105,165,.18);
+  --ds-glow: 0 0 40px rgba(69,196,230,.22);
+  --ds-blur: 26px;
+  /* светлый, светящийся, воздушный фон под стеклом */
+  --ds-app-bg:
+    radial-gradient(60% 50% at 10% 6%,  rgba(120,180,255,.42) 0%, transparent 60%),
+    radial-gradient(55% 45% at 90% 12%, rgba(150,225,255,.42) 0%, transparent 60%),
+    radial-gradient(72% 60% at 50% 110%, rgba(190,212,255,.40) 0%, transparent 55%),
+    linear-gradient(160deg, #f4f8ff 0%, #e6eefa 100%);
+}
+
+/* ==========================================================================
+ * G · AURORA GLASS · WARM GREIGE — тёплый серо-бежевый, уютный премиум, стекло
+ * Настроение: «cozy premium», приглушённый warm greige, песочные/таупе акценты,
+ * без неона, та же стеклянная материальность, но тёплая.
+ * ======================================================================== */
+.ds-g {
+  color-scheme: dark;
+  --ds-bg:            #2c2823;   /* тёплый тёмный greige */
+  --ds-bg-grid:       rgba(255,240,220,.035);
+  /* тёплое тонированное стекло */
+  --ds-surface:       rgba(240,230,216,.08);
+  --ds-surface-2:     rgba(240,230,216,.12);
+  --ds-surface-3:     rgba(240,230,216,.18);
+  --ds-border:        rgba(240,230,216,.16);
+  --ds-border-strong: rgba(240,230,216,.34);
+  --ds-text:          #f4ede1;
+  --ds-text-secondary:#d4c8b7;
+  --ds-text-muted:    #a99c88;
+  --ds-accent:        #d8b489;   /* песок / sand */
+  --ds-accent-2:      #c49d76;   /* таупе */
+  --ds-accent-soft:   rgba(216,180,137,.16);
+  --ds-on-accent:     #2c2823;
+  --ds-success:       #a9c79c;
+  --ds-warn:          #e0c074;
+  --ds-danger:        #e0998a;
+  --ds-info:          #bcc3d2;
+  --ds-chart-1: #d8b489; --ds-chart-2: #c49d76; --ds-chart-3: #b3a78d;
+  --ds-chart-4: #a9c79c; --ds-chart-5: #cdb0c0; --ds-chart-6: #e0c074;
+  --ds-chart-grid: rgba(240,230,216,.10);
+  --ds-chart-track: rgba(240,230,216,.12);
+  --ds-font-display: 'Clash Display', system-ui, sans-serif;
+  --ds-font-body:    'General Sans', system-ui, sans-serif;
+  --ds-font-mono:    'Spline Sans Mono', ui-monospace, monospace;
+  --ds-num-font:     var(--ds-font-display);
+  --ds-num-feat:     'tnum' 1;
+  --ds-display-tracking: -0.015em;
+  --ds-display-weight: 600;
+  --ds-radius: 20px;
+  --ds-radius-sm: 14px;
+  --ds-radius-pill: 999px;
+  --ds-border-w: 1px;
+  --ds-shadow-1: 0 1px 0 rgba(255,244,228,.16) inset, 0 8px 30px rgba(0,0,0,.34);
+  --ds-shadow-2: 0 24px 66px rgba(0,0,0,.46);
+  --ds-glow: 0 0 38px rgba(216,180,137,.22);
+  --ds-blur: 22px;
+  /* тёплый сумеречный greige-фон под стеклом */
+  --ds-app-bg:
+    radial-gradient(60% 50% at 12% 8%,  rgba(216,180,137,.30) 0%, transparent 60%),
+    radial-gradient(55% 45% at 88% 16%, rgba(182,160,138,.28) 0%, transparent 60%),
+    radial-gradient(72% 60% at 50% 110%, rgba(150,134,114,.30) 0%, transparent 55%),
+    linear-gradient(160deg, #35302a 0%, #25201a 100%);
+}
+
+/* ==========================================================================
+ * H · AURORA GLASS · EMBER HUD — тёмное дымчатое стекло + янтарное свечение
+ * Настроение: «mission control / war-room», тёмная сцена с тёплым свечением
+ * на горизонте, HUD-радары и гейджи, светящиеся линии, плотная bento-сетка.
+ * ======================================================================== */
+.ds-h {
+  color-scheme: dark;
+  --ds-bg:            #0c0a08;   /* тёплый near-black */
+  --ds-bg-grid:       rgba(255,150,70,.05);
+  /* тёмное дымчатое тонированное стекло */
+  --ds-surface:       rgba(28,21,15,.55);
+  --ds-surface-2:     rgba(40,29,19,.62);
+  --ds-surface-3:     rgba(52,37,23,.70);
+  --ds-border:        rgba(255,150,70,.18);
+  --ds-border-strong: rgba(255,150,70,.44);
+  --ds-text:          #fbeede;
+  --ds-text-secondary:#d8c3ad;
+  --ds-text-muted:    #9a8470;
+  --ds-accent:        #ff8a36;   /* янтарь / orange */
+  --ds-accent-2:      #ff4d3d;   /* ember-red */
+  --ds-accent-soft:   rgba(255,138,54,.16);
+  --ds-on-accent:     #160c05;
+  --ds-success:       #6fd99a;
+  --ds-warn:          #ffb347;
+  --ds-danger:        #ff4d3d;
+  --ds-info:          #ffb347;
+  --ds-chart-1: #ff8a36; --ds-chart-2: #ff4d3d; --ds-chart-3: #ffb347;
+  --ds-chart-4: #ffd27a; --ds-chart-5: #ff6b9d; --ds-chart-6: #6fd99a;
+  --ds-chart-grid: rgba(255,150,70,.10);
+  --ds-chart-track: rgba(255,255,255,.08);
+  --ds-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --ds-font-body:    'Spline Sans', system-ui, sans-serif;
+  --ds-font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --ds-num-font:     var(--ds-font-mono);
+  --ds-num-feat:     'tnum' 1, 'zero' 1;
+  --ds-display-tracking: -0.01em;
+  --ds-display-weight: 600;
+  --ds-radius: 16px;
+  --ds-radius-sm: 10px;
+  --ds-radius-pill: 999px;
+  --ds-border-w: 1px;
+  --ds-shadow-1: 0 1px 0 rgba(255,180,120,.10) inset, 0 10px 34px rgba(0,0,0,.6);
+  --ds-shadow-2: 0 26px 70px rgba(0,0,0,.7);
+  --ds-glow: 0 0 0 1px rgba(255,138,54,.25), 0 0 30px rgba(255,90,40,.28);
+  --ds-blur: 18px;
+  /* тёмная сцена: тёплое свечение на горизонте снизу + дымка сверху */
+  --ds-app-bg:
+    radial-gradient(85% 55% at 50% 120%, rgba(255,120,40,.36) 0%, rgba(255,70,40,.13) 34%, transparent 66%),
+    radial-gradient(60% 42% at 82% -4%, rgba(150,72,34,.30) 0%, transparent 56%),
+    linear-gradient(180deg, #0c0a08 0%, #161009 55%, #0a0705 100%);
+}
+
+/* ==========================================================================
+ * I · AURORA GLASS · EMBER HUD · LIVE — близнец H по структуре/компонентам.
+ * Отличия только два: (1) серое дымчатое стекло вместо near-black, акценты —
+ * ПАСТЕЛЬНЫЕ тёплые (мягкий красный / пастельный жёлтый / пастельный оранжевый),
+ * мягче и светлее эмбера H; (2) усиленное «живое» движение — задаётся в skin.css.
+ * Настроение: рафинированный серый mission-control, тёплое, но не неоновое свечение.
+ * Доступность: scrim/затемнение под текстом, читаемый контраст на сером стекле.
+ * ======================================================================== */
+.ds-i {
+  color-scheme: dark;
+  --ds-bg:            #1b1d21;   /* рафинированный нейтральный серый */
+  --ds-bg-grid:       rgba(255,196,150,.045);
+  /* серое дымчатое тонированное стекло */
+  --ds-surface:       rgba(58,62,70,.50);
+  --ds-surface-2:     rgba(70,75,84,.58);
+  --ds-surface-3:     rgba(84,90,100,.66);
+  --ds-border:        rgba(255,200,170,.16);
+  --ds-border-strong: rgba(255,190,150,.40);
+  --ds-text:          #f3eee9;
+  --ds-text-secondary:#cdc6c0;
+  --ds-text-muted:    #968f89;
+  --ds-accent:        #ffb38a;   /* пастельный оранжевый */
+  --ds-accent-2:      #ff9a92;   /* пастельный/мягкий красный */
+  --ds-accent-soft:   rgba(255,179,138,.16);
+  --ds-on-accent:     #2a1810;
+  --ds-success:       #9fdfb8;
+  --ds-warn:          #ffd98a;   /* пастельный жёлтый */
+  --ds-danger:        #ff9a92;
+  --ds-info:          #ffd98a;
+  --ds-chart-1: #ffb38a; --ds-chart-2: #ff9a92; --ds-chart-3: #ffd98a;
+  --ds-chart-4: #ffe6b0; --ds-chart-5: #ffb0c4; --ds-chart-6: #9fdfb8;
+  --ds-chart-grid: rgba(255,200,170,.09);
+  --ds-chart-track: rgba(255,255,255,.07);
+  --ds-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --ds-font-body:    'Spline Sans', system-ui, sans-serif;
+  --ds-font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --ds-num-font:     var(--ds-font-mono);
+  --ds-num-feat:     'tnum' 1, 'zero' 1;
+  --ds-display-tracking: -0.01em;
+  --ds-display-weight: 600;
+  --ds-radius: 16px;
+  --ds-radius-sm: 10px;
+  --ds-radius-pill: 999px;
+  --ds-border-w: 1px;
+  --ds-shadow-1: 0 1px 0 rgba(255,210,180,.10) inset, 0 10px 34px rgba(0,0,0,.45);
+  --ds-shadow-2: 0 26px 70px rgba(0,0,0,.55);
+  --ds-glow: 0 0 0 1px rgba(255,179,138,.22), 0 0 30px rgba(255,154,146,.24);
+  --ds-blur: 18px;
+  /* серая среда: мягкое пастельно-тёплое зарево на горизонте + дымка сверху */
+  --ds-app-bg:
+    radial-gradient(85% 55% at 50% 120%, rgba(255,168,120,.26) 0%, rgba(255,150,140,.10) 36%, transparent 66%),
+    radial-gradient(60% 42% at 82% -4%, rgba(180,150,140,.22) 0%, transparent 56%),
+    linear-gradient(180deg, #202327 0%, #25282d 52%, #1a1c20 100%);
 }

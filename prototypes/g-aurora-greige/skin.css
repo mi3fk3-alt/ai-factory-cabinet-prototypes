@@ -1,0 +1,59 @@
+/* ============================================================================
+ * SKIN · G — AURORA GLASS · WARM GREIGE
+ * Тёплая, спокойная, «cozy premium» эволюция Aurora Glass: серо-бежевая среда,
+ * тёплое тонированное стекло с blur, песочные/таупе акценты, мягкое тёплое
+ * свечение и глубина — уютно, без неона. Scoped под .ds-g.
+ * ========================================================================== */
+
+.ds-g body::before { opacity: .4; }
+
+/* Тёплые пятна под стеклом — приглушённый «греж»-свет, медленный дрейф */
+.ds-g body::after {
+  content: ''; position: fixed; inset: -10%; z-index: 0; pointer-events: none;
+  filter: blur(46px); opacity: .42;
+  background:
+    radial-gradient(30% 30% at 20% 28%, var(--ds-accent) 0%, transparent 62%),
+    radial-gradient(28% 28% at 82% 22%, var(--ds-accent-2) 0%, transparent 62%),
+    radial-gradient(34% 34% at 60% 90%, var(--ds-chart-3) 0%, transparent 62%);
+  animation: g-aurora 26s ease-in-out infinite alternate;
+}
+@keyframes g-aurora { to { transform: translate3d(2%, -1.5%, 0) scale(1.06); } }
+
+/* Стекло: тёплый blur + насыщенность */
+.ds-g .card, .ds-g .sidebar, .ds-g .metricbar, .ds-g .token-ind,
+.ds-g .btn, .ds-g .field, .ds-g .chip-f, .ds-g .search, .ds-g .icon-btn {
+  -webkit-backdrop-filter: blur(22px) saturate(125%); backdrop-filter: blur(22px) saturate(125%);
+}
+
+/* Тёплый верхний блик по кромке стекла */
+.ds-g .card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,244,228,.16) 0%, transparent 40%);
+  mix-blend-mode: screen;
+}
+.ds-g .card { transition: transform var(--ds-dur) var(--ds-ease-out), box-shadow var(--ds-dur), border-color var(--ds-dur); }
+.ds-g .card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ds-shadow-2), var(--ds-glow);
+  border-color: var(--ds-border-strong);
+}
+
+/* Сайдбар — тёплая плавающая стеклянная панель */
+.ds-g .sidebar { background: rgba(240,230,216,.06); }
+.ds-g .navitem.active { box-shadow: inset 0 0 0 1px rgba(240,230,216,.20), var(--ds-glow); }
+.ds-g .navitem:hover { transform: translateX(3px); }
+
+/* Кольца/линии графиков — мягкое тёплое свечение */
+.ds-g .aif-chart circle, .ds-g .aif-line {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ds-accent) 42%, transparent));
+}
+
+/* Бренд-логотип и заголовки — песочный градиент */
+.ds-g .brand .logo { background: linear-gradient(135deg, var(--ds-accent), var(--ds-accent-2)); color: var(--ds-on-accent); }
+.ds-g .page-title {
+  background: linear-gradient(120deg, var(--ds-text), var(--ds-accent));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* Прогресс-бары — тёплое свечение заливки */
+.ds-g .progress > span { box-shadow: 0 0 10px color-mix(in srgb, var(--ds-accent) 45%, transparent); }

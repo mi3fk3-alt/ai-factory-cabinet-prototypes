@@ -1,0 +1,248 @@
+/* ============================================================================
+ * SKIN · I — AURORA GLASS · EMBER HUD · LIVE
+ * Близнец H (Ember HUD) по структуре, страницам, компонентам и дашбордам.
+ * Отличия ровно два:
+ *   (1) ПАЛИТРА — серое дымчатое стекло + пастельные тёплые акценты (задано
+ *       токенами .ds-i); здесь — материальность стекла и пастельные glow.
+ *   (2) ДВИЖЕНИЕ — намного «живее» H: непрерывные пульсации glow, дышащие
+ *       ореолы карточек/бэйджей, дрейфующий блик-sheen по стеклу, постоянные
+ *       свипы радаров, мерцание колец и тиков, пульс линий графиков, ripple на
+ *       hover, мягкое движение узлов/частиц и сканлайнов в фоне.
+ * Доступность: scrim/затемнение под текстом, высокий контраст глифов; полный
+ * спокойный fallback при prefers-reduced-motion. Scoped под .ds-i.
+ * ========================================================================== */
+
+/* ── Фон: движущиеся сканлайны + тёплая техническая сетка ─────────────────── */
+.ds-i body::before {
+  opacity: .9;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,196,150,.030) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--ds-bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ds-bg-grid) 1px, transparent 1px);
+  background-size: 100% 3px, 56px 56px, 56px 56px;
+  animation: live-scan 9s linear infinite;
+}
+@keyframes live-scan {
+  to { background-position: 0 24px, 0 0, 0 0; }
+}
+
+/* Серая сцена: пастельно-тёплое зарево + силуэт гребня + дрейф световых узлов.
+   Дышит ярче, чем у H, и зарево медленно «качается» по горизонту. */
+.ds-i body::after {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 360' preserveAspectRatio='none'%3E%3Cpolygon points='0,360 0,250 200,300 360,210 520,270 700,170 880,250 1060,180 1240,260 1440,200 1440,360' fill='%2322252a'/%3E%3Cpolygon points='0,360 0,300 240,270 460,310 660,255 880,305 1100,250 1320,300 1440,265 1440,360' fill='%231a1c20'/%3E%3C/svg%3E")
+      bottom / 100% auto no-repeat,
+    radial-gradient(120% 90% at 50% 118%, rgba(255,168,120,.22) 0%, rgba(255,150,140,.07) 40%, transparent 70%);
+  animation: live-breath 5s ease-in-out infinite alternate;
+}
+@keyframes live-breath {
+  from { opacity: .78; filter: hue-rotate(0deg); }
+  to   { opacity: 1;   filter: hue-rotate(-8deg); }
+}
+
+/* Дрейфующие световые узлы/частицы поверх сцены (тонкий «connection-node» слой) */
+.ds-i body {
+  position: relative;
+}
+.ds-i #app::before {
+  content: ''; position: fixed; inset: -10% 0 0 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 18% 30%, rgba(255,179,138,.55), transparent 60%),
+    radial-gradient(2px 2px at 72% 22%, rgba(255,154,146,.45), transparent 60%),
+    radial-gradient(1.6px 1.6px at 44% 64%, rgba(255,217,138,.5), transparent 60%),
+    radial-gradient(1.6px 1.6px at 88% 70%, rgba(255,179,138,.4), transparent 60%),
+    radial-gradient(1.4px 1.4px at 30% 84%, rgba(255,176,196,.4), transparent 60%);
+  background-repeat: no-repeat;
+  opacity: .55;
+  animation: live-nodes 16s ease-in-out infinite alternate;
+}
+@keyframes live-nodes {
+  from { transform: translate3d(0,0,0); opacity: .35; }
+  50%  { opacity: .65; }
+  to   { transform: translate3d(0,-26px,0); opacity: .45; }
+}
+
+/* ── Серое дымчатое стекло: blur + насыщенность ───────────────────────────── */
+.ds-i .card, .ds-i .sidebar, .ds-i .metricbar, .ds-i .token-ind,
+.ds-i .btn, .ds-i .field, .ds-i .chip-f, .ds-i .search, .ds-i .icon-btn {
+  -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%);
+}
+
+/* Дрейфующий блик-sheen, проходящий по стеклу карточек (живой свет) */
+.ds-i .card { transition: transform var(--ds-dur) var(--ds-ease-out), box-shadow var(--ds-dur), border-color var(--ds-dur); overflow: hidden; }
+.ds-i .card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background:
+    linear-gradient(160deg, rgba(255,210,180,.13) 0%, transparent 34%),
+    linear-gradient(115deg, transparent 38%, rgba(255,210,190,.10) 48%, transparent 58%);
+  background-size: 100% 100%, 260% 100%;
+  background-position: 0 0, -60% 0;
+  mix-blend-mode: screen;
+  animation: live-sheen 7s linear infinite;
+}
+@keyframes live-sheen {
+  to { background-position: 0 0, 160% 0; }
+}
+
+/* Дышащий ореол карточек + усиление при hover с ripple-glow */
+.ds-i .card {
+  animation: live-halo 6s ease-in-out infinite;
+}
+@keyframes live-halo {
+  0%, 100% { box-shadow: var(--ds-shadow-1); }
+  50%      { box-shadow: var(--ds-shadow-1), 0 0 22px rgba(255,168,120,.10); }
+}
+.ds-i .card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ds-shadow-2), var(--ds-glow);
+  border-color: var(--ds-border-strong);
+  animation: none;
+}
+
+/* ── HUD-радары: концентрические кольца + тиковая дуга за карточками-графиками ─ */
+.ds-i .card:has(.aif-chart) {
+  background-image:
+    repeating-radial-gradient(circle at 50% 48%, transparent 0 16px, rgba(255,179,138,.05) 16px 17px),
+    conic-gradient(from -90deg at 50% 48%, rgba(255,179,138,.13), transparent 16%, transparent 84%, rgba(255,179,138,.13));
+  background-color: var(--ds-surface);
+}
+/* непрерывный радар-свип (быстрее и заметнее, чем у H) + мерцающее кольцо */
+.ds-i .card:has(.aif-chart)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background:
+    conic-gradient(from 0deg at 50% 48%, rgba(255,179,138,.20) 0deg, transparent 50deg),
+    radial-gradient(circle at 50% 48%, transparent 30%, rgba(255,179,138,.06) 31%, transparent 33%);
+  opacity: .6; mix-blend-mode: screen;
+  animation: live-sweep 4.5s linear infinite, live-ring-shimmer 3s ease-in-out infinite;
+}
+@keyframes live-sweep { to { transform: rotate(360deg); } }
+@keyframes live-ring-shimmer { 0%,100% { opacity: .45; } 50% { opacity: .8; } }
+.ds-i .card > * { position: relative; z-index: 1; }
+
+/* ── Линии/заливки/кольца графиков — пастельный тёплый glow + пульс ─────────── */
+.ds-i .aif-line, .ds-i .aif-draw {
+  filter: drop-shadow(0 0 5px var(--ds-accent)) drop-shadow(0 0 12px color-mix(in srgb, var(--ds-accent-2) 50%, transparent));
+  animation: live-line-pulse 3.4s ease-in-out infinite;
+}
+@keyframes live-line-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px var(--ds-accent)) drop-shadow(0 0 9px color-mix(in srgb, var(--ds-accent-2) 40%, transparent)); }
+  50%      { filter: drop-shadow(0 0 8px var(--ds-accent)) drop-shadow(0 0 18px color-mix(in srgb, var(--ds-accent-2) 60%, transparent)); }
+}
+.ds-i .aif-chart circle, .ds-i .aif-chart path[stroke] {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ds-accent) 60%, transparent));
+}
+/* точки данных мягко пульсируют светом */
+.ds-i .aif-chart circle { animation: live-dot 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes live-dot { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
+
+/* ── Крупные светящиеся ключевые числа — постоянная мягкая пульсация ─────────── */
+.ds-i .stat-tile .st-val, .ds-i .kpi .k-val, .ds-i .detail-stats .dsv {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--ds-accent) 45%, transparent);
+  animation: live-num 3.8s ease-in-out infinite;
+}
+@keyframes live-num {
+  0%, 100% { text-shadow: 0 0 12px color-mix(in srgb, var(--ds-accent) 32%, transparent); }
+  50%      { text-shadow: 0 0 22px color-mix(in srgb, var(--ds-accent) 55%, transparent); }
+}
+
+/* ── Метрик-бар: нижняя светящаяся линия + бегущий тёплый блик (быстрее) ─────── */
+.ds-i .metricbar { overflow: hidden; box-shadow: var(--ds-shadow-1), inset 0 -1px 0 rgba(255,179,138,.32); }
+.ds-i .metricbar::after {
+  content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ds-accent) 20%, transparent), transparent);
+  animation: live-bar-sweep 4s linear infinite;
+}
+@keyframes live-bar-sweep { to { left: 120%; } }
+
+/* ── Статус-бэйджи / чипы — дышащий ореол активного состояния ─────────────────── */
+.ds-i .badge, .ds-i .chip-f.active {
+  animation: live-badge 3.2s ease-in-out infinite;
+}
+@keyframes live-badge {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50%      { box-shadow: 0 0 12px color-mix(in srgb, var(--ds-accent) 22%, transparent); }
+}
+
+/* ── Сайдбар, навигация — пастельная метка активного пункта, hover-сдвиг ──────── */
+.ds-i .sidebar { background: rgba(48,52,60,.5); }
+.ds-i .navitem { transition: transform var(--ds-dur) var(--ds-ease-out), box-shadow var(--ds-dur); }
+.ds-i .navitem:hover { transform: translateX(3px); }
+.ds-i .navitem.active {
+  box-shadow: inset 3px 0 0 var(--ds-accent), 0 0 24px color-mix(in srgb, var(--ds-accent) 22%, transparent);
+  animation: live-nav 4s ease-in-out infinite;
+}
+@keyframes live-nav {
+  0%, 100% { box-shadow: inset 3px 0 0 var(--ds-accent), 0 0 14px color-mix(in srgb, var(--ds-accent) 16%, transparent); }
+  50%      { box-shadow: inset 3px 0 0 var(--ds-accent), 0 0 28px color-mix(in srgb, var(--ds-accent) 30%, transparent); }
+}
+
+/* ── Кнопка-акцент — частый пульс + ripple на hover ──────────────────────────── */
+.ds-i .btn.primary { position: relative; overflow: hidden; }
+.ds-i .btn.primary::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  animation: live-ping 2.4s var(--ds-ease-out) infinite;
+}
+@keyframes live-ping {
+  0%        { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 14px transparent; }
+}
+.ds-i .btn:active { transform: translateY(1px) scale(.99); }
+
+/* ── Прогресс-бары — глоу-заливка + мерцающий блик внутри ─────────────────────── */
+.ds-i .progress { overflow: hidden; }
+.ds-i .progress > span {
+  position: relative;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ds-accent) 60%, transparent);
+}
+.ds-i .progress > span::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: translateX(-100%);
+  animation: live-prog 2.8s linear infinite;
+}
+@keyframes live-prog { to { transform: translateX(100%); } }
+
+/* ── Бренд / заголовки / live-индикатор — пастельный тёплый акцент ───────────── */
+.ds-i .brand .logo {
+  background: linear-gradient(135deg, var(--ds-accent), var(--ds-accent-2));
+  color: var(--ds-on-accent); box-shadow: var(--ds-glow);
+  animation: live-halo 5s ease-in-out infinite;
+}
+.ds-i .page-title {
+  background: linear-gradient(120deg, var(--ds-text), var(--ds-accent));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.ds-i .live .dot {
+  background: var(--ds-accent);
+  animation: live-dot-pulse 1.6s ease-in-out infinite;
+}
+@keyframes live-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ds-accent) 60%, transparent); opacity: 1; }
+  50%      { box-shadow: 0 0 0 6px transparent; opacity: .7; }
+}
+
+/* ── Доступность: спокойный fallback при сниженном движении ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ds-i body::before,
+  .ds-i body::after,
+  .ds-i #app::before,
+  .ds-i .card,
+  .ds-i .card::before,
+  .ds-i .card:has(.aif-chart)::after,
+  .ds-i .aif-line, .ds-i .aif-draw,
+  .ds-i .aif-chart circle,
+  .ds-i .stat-tile .st-val, .ds-i .kpi .k-val, .ds-i .detail-stats .dsv,
+  .ds-i .metricbar::after,
+  .ds-i .badge, .ds-i .chip-f.active,
+  .ds-i .navitem.active,
+  .ds-i .btn.primary::after,
+  .ds-i .progress > span::after,
+  .ds-i .brand .logo,
+  .ds-i .live .dot {
+    animation: none !important;
+  }
+  /* статичные, но всё ещё «горячие» состояния — сохраняем читаемый glow */
+  .ds-i .card { box-shadow: var(--ds-shadow-1); }
+  .ds-i #app::before { opacity: .4; }
+}
